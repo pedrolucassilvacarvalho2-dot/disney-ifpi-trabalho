@@ -1,6 +1,16 @@
 (function disneyApp() {
   "use strict";
 
+  document.addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied) {
+      return;
+    }
+
+    image.dataset.fallbackApplied = "true";
+    image.src = "disney.png";
+  }, true);
+
   const icons = {
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
     list: '<path d="M5 3h14v18l-7-4-7 4z"/>',
@@ -141,11 +151,16 @@
   }
 
   function matchArt(item) {
+    const teamNames = item.title.split("×").map((name) => name.trim());
+    const initials = teamNames.map((name) => (
+      name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase()
+    ));
+
     return `
       <div class="match-art">
-        ${item.logos.map((logo, index) => `
-          ${index ? '<span aria-hidden="true">×</span>' : ""}
-          <img src="${escapeHtml(logo)}" alt="" loading="lazy">
+        ${teamNames.map((name, index) => `
+          ${index ? '<span class="match-separator" aria-hidden="true">×</span>' : ""}
+          <span class="match-badge" role="img" aria-label="${escapeHtml(name)}">${escapeHtml(initials[index] || "VS")}</span>
         `).join("")}
       </div>
     `;

@@ -683,6 +683,23 @@ select,
   font-weight: 750;
 }
 
+.match-badge {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  background: rgb(8 11 20 / 55%);
+  color: #fff !important;
+  place-items: center;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.match-separator {
+  font-size: 18px;
+}
+
 .empty {
   grid-column: 1 / -1;
   padding: 36px;
