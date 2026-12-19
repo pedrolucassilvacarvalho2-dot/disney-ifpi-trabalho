@@ -330,7 +330,7 @@
                 >
                 <img
                   class="brand-logo brand-logo-${id}"
-                  src="assets/marcas/${id}.${id === "20th-century" ? "svg" : "png"}"
+                  src="${id === "20th-century" ? "20th-century.svg" : `${id}.png`}"
                   alt=""
                 >
               </a>
